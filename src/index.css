@@ -1,0 +1,390 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================================================== */
+/* BASE */
+/* ===================================================== */
+
+body {
+  @apply text-textPrimary font-sans antialiased bg-bgPrimary;
+  letter-spacing: -0.01em;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(92,131,116,0.10), transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(92,131,116,0.06), transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===================================================== */
+/* TYPOGRAPHY SYSTEM */
+/* ===================================================== */
+
+.page-title {
+  @apply text-4xl font-semibold tracking-tightPlus leading-tight;
+}
+
+.section-title {
+  @apply text-2xl font-semibold tracking-tightPlus;
+}
+
+.section-subtitle {
+  @apply text-base text-textMuted leading-relaxed;
+}
+
+.subtle-text {
+  @apply text-sm text-textMuted;
+}
+
+/* ===================================================== */
+/* LAYOUT SYSTEM */
+/* ===================================================== */
+
+.page-container {
+  @apply max-w-7xl mx-auto px-12 py-4;
+}
+
+.section {
+  @apply mt-20;
+}
+
+.section-tight {
+  @apply mt-14;
+}
+
+.content-wrapper {
+  @apply max-w-4xl mx-auto;
+}
+
+/* ===================================================== */
+/* SURFACE SYSTEM */
+/* ===================================================== */
+
+.surface {
+  @apply bg-surface border border-white/5 rounded-2xl shadow-depth1;
+}
+
+.surface-elevated {
+  @apply bg-surfaceElevated border border-white/5 rounded-2xl shadow-depth2;
+}
+
+.surface-soft {
+  @apply bg-surfaceSoft border border-white/5 rounded-2xl;
+}
+
+/* ===================================================== */
+/* CARD SYSTEM */
+/* ===================================================== */
+
+.card {
+  @apply surface p-10 transition-all duration-300 ease-smooth;
+}
+
+.card-sm {
+  @apply surface p-6 transition-all duration-300 ease-smooth;
+}
+
+.card-hover {
+  @apply hover:-translate-y-1 hover:shadow-depth2;
+}
+
+/* ===================================================== */
+/* BUTTON SYSTEM */
+/* ===================================================== */
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2
+  px-5 py-2.5 text-sm font-medium rounded-xl
+  transition-all duration-200 ease-smooth
+  active:scale-[0.97];
+}
+
+.btn-primary {
+  @apply btn bg-accent text-black shadow-depth1 hover:shadow-accentGlow;
+}
+
+.btn-outline {
+  @apply btn border border-white/10 text-textPrimary
+  hover:bg-surfaceElevated hover:border-accent/40;
+}
+
+.btn-danger {
+  @apply btn bg-red-600 text-white shadow-depth1 hover:bg-red-700;
+}
+
+/* ===================================================== */
+/* FORM SYSTEM */
+/* ===================================================== */
+
+.form-wrapper {
+  @apply card max-w-3xl mx-auto;
+}
+
+.form-grid {
+  @apply grid md:grid-cols-2 gap-10;
+}
+
+.input {
+  @apply w-full h-11 px-4 text-sm rounded-xl
+  bg-surface border border-white/10
+  text-textPrimary placeholder:text-textMuted
+  focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent
+  transition-all duration-200 ease-smooth;
+}
+
+.select {
+  @apply h-11 px-4 text-sm rounded-xl
+  bg-surface border border-white/10
+  text-textPrimary
+  focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent
+  transition-all duration-200 ease-smooth;
+}
+
+.textarea {
+  @apply w-full px-4 py-3 text-sm rounded-xl
+  bg-surface border border-white/10
+  text-textPrimary
+  focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent
+  transition-all duration-200 ease-smooth;
+}
+
+.label {
+  @apply text-xs font-medium text-textMuted mb-3 tracking-wide uppercase;
+}
+
+/* ===================================================== */
+/* DASHBOARD CONTROL PANEL */
+/* ===================================================== */
+
+.control-panel {
+  @apply surface-elevated p-10 mb-20;
+}
+
+.control-layout {
+  @apply flex flex-wrap items-end justify-between gap-14;
+}
+
+.control-group {
+  @apply flex gap-14 flex-wrap;
+}
+
+.control-field {
+  @apply flex flex-col gap-3;
+}
+
+/* ===================================================== */
+/* BOARD SYSTEM */
+/* ===================================================== */
+
+.board-wrapper {
+  @apply mt-24;
+}
+
+.board-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-14;
+}
+
+.board-column {
+  @apply surface-elevated p-8 min-h-[600px] flex flex-col relative overflow-hidden;
+}
+
+.board-column::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, #5C8374, transparent);
+  opacity: 0.45;
+}
+
+.column-header {
+  @apply flex items-center justify-between mb-12;
+}
+
+.column-title {
+  @apply text-xs font-semibold tracking-[0.22em] uppercase text-textMuted;
+}
+
+.column-count {
+  @apply text-xs bg-bgSecondary px-4 py-1.5 rounded-full text-textMuted font-medium;
+}
+
+/* ===================================================== */
+/* ISSUE CARD */
+/* ===================================================== */
+
+.issue-card {
+  @apply bg-bgSecondary border border-white/10 p-5 rounded-2xl
+  transition-all duration-300 ease-smooth cursor-pointer
+  w-full break-words;
+}
+
+.issue-card:hover {
+  @apply -translate-y-1 shadow-depth2 border-accent/40;
+}
+
+.issue-header {
+  @apply flex items-start justify-between gap-4 mb-4;
+}
+
+.issue-summary {
+  @apply text-sm font-semibold leading-snug flex-1 break-words;
+}
+
+.issue-card:hover .issue-summary {
+  @apply text-accent;
+}
+
+.issue-desc {
+  @apply text-xs text-textMuted line-clamp-2 mb-5 leading-relaxed break-words;
+}
+
+.issue-footer {
+  @apply flex items-center justify-between pt-4 mt-4 border-t border-white/10 gap-3;
+}
+
+.issue-user {
+  @apply flex items-center gap-2 min-w-0;
+}
+
+.issue-date {
+  @apply text-[11px] text-textMuted font-medium whitespace-nowrap;
+}
+
+
+
+/* ===================================================== */
+/* DIVIDER */
+/* ===================================================== */
+
+.divider {
+  @apply border-t border-white/5;
+}
+
+.dashboard-header {
+  @apply mb-8 space-y-2;
+}
+
+.dashboard-title {
+  @apply text-3xl font-semibold tracking-tight;
+}
+
+.dashboard-subtext {
+  @apply text-sm text-textMuted max-w-xl;
+}
+
+.stats-grid {
+  @apply grid md:grid-cols-3 gap-6 mb-10;
+}
+
+.stat-card {
+  @apply bg-bgSecondary border border-white/10 rounded-2xl p-6;
+}
+
+.stat-label {
+  @apply text-xs uppercase tracking-wide text-textMuted;
+}
+
+.stat-value {
+  @apply text-3xl font-bold mt-3;
+}
+
+.board-container {
+  @apply bg-surface border border-white/10 rounded-2xl px-6 py-8 shadow-depth2;
+}
+.issue-details-header {
+  @apply flex items-start justify-between mb-10 max-w-5xl mx-auto;
+}
+
+.issue-details-title {
+  @apply text-3xl font-semibold tracking-tight;
+}
+
+.issue-details-subtext {
+  @apply text-sm text-textMuted;
+}
+
+.issue-details-wrapper {
+  @apply flex justify-center;
+}
+
+.issue-details-grid {
+  @apply grid lg:grid-cols-3 gap-8 max-w-5xl w-full;
+}
+
+.issue-main-card {
+  @apply lg:col-span-2 bg-surface border border-white/10 rounded-2xl p-8 shadow-depth1 space-y-8;
+}
+
+.issue-side-card {
+  @apply bg-surface border border-white/10 rounded-2xl p-8 shadow-depth1 space-y-6 h-fit;
+}
+
+.meta-grid {
+  @apply grid sm:grid-cols-2 gap-6;
+}
+
+.meta-label {
+  @apply text-xs uppercase tracking-wide text-textMuted;
+}
+
+.meta-block {
+  @apply space-y-2;
+}
+
+.tag-list {
+  @apply flex flex-wrap gap-2;
+}
+
+.tag-pill {
+  @apply px-3 py-1 text-xs rounded-full bg-accent/10 text-accent border border-accent/20;
+}
+
+.dashboard-wrapper {
+  @apply page-container pt-4;
+}
+
+.dashboard-surface {
+  @apply bg-surface border border-white/10 rounded-2xl shadow-depth2;
+}
+
+.dashboard-panel {
+  @apply dashboard-surface px-6 py-5 mb-8;
+}
+
+.dashboard-board {
+  @apply dashboard-surface px-6 py-8;
+}
+
+.dashboard-panel-layout {
+  @apply flex flex-wrap items-end justify-between gap-6;
+}
+
+.dashboard-panel-group {
+  @apply flex flex-wrap gap-6;
+}
+
+.dashboard-field {
+  @apply space-y-2;
+}
+
+.dashboard-label {
+  @apply text-xs uppercase tracking-wide text-textMuted;
+}
+
+.dashboard-select {
+  @apply h-10 px-4 rounded-xl bg-bgSecondary border border-white/10 text-sm focus:outline-none focus:border-accent transition;
+}
+
+.dashboard-danger-btn {
+  @apply h-10 px-5 rounded-xl bg-red-600 text-white text-sm font-medium hover:bg-red-500 transition;
+}
+
